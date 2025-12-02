@@ -139,6 +139,9 @@ def handle_update_traits(user_id,data):
             {"slug": slugify(slug), "name": slug, "value": val}
             for slug, val in traits_dict.items()
         ]
+        if trait_type == "demographic":
+            continue
+
         res = update_traits(user_id, trait_type, variables)
         if res["success"]:
             response_data[trait_type] = res["data"]

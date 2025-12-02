@@ -115,8 +115,8 @@ def get_user_insights(user_id):
             return {"success": False,"error":"Persona not found", "message": "Persona not found"}
 
         # ✅ Fetch matches
-        matched_profiles = get_matching_for_profile(user_id) or []
-        print("MATCHO :",matched_profiles)
+        # matched_profiles = get_matching_for_profile(user_id) or []
+        # print("MATCHO :",matched_profiles)
         # ✅ Convert persona to JSON-safe form
         # persona_data = (
         #     persona.to_json()
@@ -142,7 +142,7 @@ def get_user_insights(user_id):
             "success": True,
             "data": {
                 "persona": persona_data,
-                "matches_count": len(matched_profiles),
+                "matches_count": 0,
             },
             "message": "User insights retrieved successfully",
         }
